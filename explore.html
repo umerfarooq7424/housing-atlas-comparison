@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Housing Atlas · Residential demographics</title>
+    <link rel="stylesheet" href="common.css" />
+    <link rel="stylesheet" href="atlas.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="brand">
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <path fill="#00736c" d="M1 7L12 2V30L1 35Z" />
+            <path fill="#38b6a0" d="M14 2L24 7V35L14 30Z" />
+            <path fill="#144156" d="M26 7L36 2V30L26 35Z" /></svg
+          >Housing Atlas
+        </div>
+        <nav>
+          <a href="index.html">Compare selected states</a
+          ><button id="view" onclick="toggle()">Compare states</button
+          ><button onclick="showDialog(method)">Methodology</button
+          ><a href="https://umerfarooq7424.github.io/multiplier-lab/"
+            >Multiplier Lab</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div class="row">
+        <div>
+          <h1>Who lives in U.S. housing?</h1>
+          <p class="sub">
+            Explore residents and school enrollment per occupied home.
+          </p>
+        </div>
+        <div class="buttons">
+          <select id="year" aria-label="Survey period">
+            <option value="2024">ACS 2020–2024</option>
+            <option value="2021">ACS 2017–2021</option></select
+          ><button class="primary" id="export" disabled>
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4" /></svg
+            >Export CSV
+          </button>
+        </div>
+      </div>
+      <div id="filters" class="card"></div>
+      <div id="error" role="alert"></div>
+      <div class="grid upper">
+        <section class="card">
+          <div class="row">
+            <div class="buttons">
+              <h2 id="maphead">State map</h2>
+              <select id="metric" aria-label="Map indicator"></select>
+            </div>
+            <div class="switch">
+              <button id="mapBtn" onclick="toggle(false)">Map</button
+              ><button id="listBtn" onclick="toggle(true)">Table</button>
+            </div>
+          </div>
+          <div id="visual"></div>
+        </section>
+        <section class="card" id="profile">
+          <div class="row">
+            <span class="tag">State profile</span
+            ><select id="state" aria-label="State or territory"></select>
+          </div>
+          <div id="summary" aria-live="polite">Loading estimates…</div>
+        </section>
+      </div>
+      <div class="grid lower">
+        <section class="card" id="age"></section>
+        <section class="card" id="school"></section>
+      </div>
+      <div class="card" id="periods"></div>
+    </main>
+    <footer class="row">
+      <span
+        >Source · U.S. Census Bureau, ACS / PRCS PUMS &nbsp;·&nbsp; Independent
+        estimates</span
+      ><button class="text" onclick="showDialog(method)">
+        Definitions and reliability
+      </button>
+    </footer>
+    <dialog id="dialog"></dialog>
+    <div id="tip" hidden></div>
+    <script src="states.js"></script>
+    <script src="map.js"></script>
+    <script src="common.js"></script>
+    <script src="atlas.js"></script>
+  </body>
+</html>
