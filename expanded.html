@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Housing Atlas · State comparison</title>
+    <link rel="stylesheet" href="common.css" />
+    <link rel="stylesheet" href="atlas.css" />
+    <link rel="stylesheet" href="compare.css" />
+  </head>
+  <body><aside style="padding:12px;background:#fff1da;color:#53320c;text-align:center">Earlier exploratory model · household weights, different categories and sample rules. <a href="index.html">Return to the residential multiplier tables</a></aside>
+    <header>
+      <div class="wrap">
+        <div class="brand">
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <path fill="#00736c" d="M1 7L12 2V30L1 35Z" />
+            <path fill="#38b6a0" d="M14 2L24 7V35L14 30Z" />
+            <path fill="#144156" d="M26 7L36 2V30L26 35Z" /></svg
+          >Housing Atlas
+        </div>
+        <nav>
+          <a href="explore.html">Explore map</a
+          ><button onclick="showDialog(method)">Methodology</button
+          ><a href="https://umerfarooq7424.github.io/multiplier-lab/"
+            >Multiplier Lab</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div class="row">
+        <div>
+          <h1>Compare states</h1>
+          <p class="sub">
+            Compare the same housing profile across states, D.C. and Puerto
+            Rico.
+          </p>
+        </div>
+        <div class="buttons">
+          <select id="year" aria-label="Survey period">
+            <option value="2024">ACS 2020–2024</option>
+            <option value="2021">ACS 2017–2021</option></select
+          ><button class="primary" id="export" disabled>
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4" /></svg
+            >Export comparison
+          </button>
+        </div>
+      </div>
+      <section class="card chooser">
+        <div class="row">
+          <div class="buttons">
+            <select aria-label="Add a state" id="addState"></select
+            ><button class="text" id="all">Select all</button
+            ><button class="text" id="restart">Reset states</button>
+          </div>
+          <label class="inline"
+            >Reference state<select id="reference"></select
+          ></label>
+        </div>
+        <div id="chips" class="buttons"></div>
+        <small id="message" role="status"></small>
+      </section>
+      <div id="filters" class="card"></div>
+      <div role="alert" id="error"></div>
+      <section class="card mainchart">
+        <div class="row">
+          <div class="buttons">
+            <h2>State differences</h2>
+            <select id="metric" aria-label="Indicator"></select>
+          </div>
+          <div class="buttons">
+            <select id="scale" aria-label="Units">
+              <option value="1">Per occupied home</option>
+              <option value="100">Per 100 occupied homes</option>
+            </select>
+            <button id="copy" onclick="copyLink()">Copy link</button>
+          </div>
+        </div>
+        <div id="chart" aria-live="polite">Loading comparison…</div>
+        <p id="context" class="note"></p>
+      </section>
+      <section class="card comparison">
+        <div class="row">
+          <h2>Side by side</h2>
+          <label class="inline"
+            ><input type="checkbox" id="showMoe" /> Show 90% margins of
+            error</label
+          >
+        </div>
+        <div id="matrix" class="scroll"></div>
+      </section>
+      <section class="card comparison">
+        <h2>Survey periods</h2>
+        <p class="note">
+          The windows share two years. Changes are descriptive and may reflect
+          sampling variability.
+        </p>
+        <div id="history" class="scroll"></div>
+      </section>
+    </main>
+    <footer class="row">
+      <span
+        >Source · U.S. Census Bureau, ACS / PRCS PUMS &nbsp;·&nbsp; Independent
+        estimates</span
+      ><button class="text" onclick="showDialog(method)">
+        Definitions and reliability
+      </button>
+    </footer>
+    <dialog id="dialog"></dialog>
+    <div id="tip" hidden></div>
+    <script src="states.js"></script>
+
+    <script src="common.js"></script>
+    <script src="compare.js"></script>
+  </body>
+</html>
