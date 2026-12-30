@@ -2,7 +2,7 @@
 
 [Open the application](https://umerfarooq7424.github.io/housing-atlas-comparison/)
 
-Explore residential demographic multipliers for the 50 states, Washington, DC and Puerto Rico. Compare household size, school-age children and public school children for 2017–2021 and 2020–2024. Select one of 28 profiles and browse 12 tables per location. The Data downloads section exports the current database.
+Compare state housing profiles side by side across two ACS five-year periods (2017–2021 vs 2020–2024): household size, school-age children and public-school enrollment for the 50 states, Washington, DC and Puerto Rico. Select one of 28 household profiles and browse 12 tables per location. The Data downloads section exports the current database.
 
 [State map](https://umerfarooq7424.github.io/housing-atlas/) · [State comparison](https://umerfarooq7424.github.io/housing-atlas-comparison/) · [Development scenarios](https://umerfarooq7424.github.io/multiplier-lab/)
 
